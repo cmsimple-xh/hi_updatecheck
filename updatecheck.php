@@ -423,7 +423,7 @@ function hi_fsFileGetContents($url, $timeout = 30) {
                             : '');
             throw new RuntimeException("cannot connect to $url , $curlerror");
         }
-        curl_close($ch);
+        unset($ch);
         if (!empty($headers['http_code'])) {
             $status = (int) $headers['http_code'];
         }
