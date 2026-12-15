@@ -423,7 +423,8 @@ function hi_fsFileGetContents($url, $timeout = 30) {
                             : '');
             throw new RuntimeException("cannot connect to $url , $curlerror");
         }
-        curl_close($ch);
+        // if can be removed if the minimum requirement for XH is PHP 8
+        PHP_VERSION_ID >= 80000 ? ($ch = null) : curl_close($ch);
         if (!empty($headers['http_code'])) {
             $status = (int) $headers['http_code'];
         }
